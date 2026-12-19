@@ -1,0 +1,5 @@
+numpy>=1.26
+pandas>=2.2,<3
+rasterio>=1.4
+jupyterlab>=4
+ipykernel
