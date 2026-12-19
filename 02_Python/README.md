@@ -1,3 +1,4 @@
+[![DOI]:https://z10.5281/zenodo.25432210
 # Groundwater contaminant modelling | Middle Benue Trough, Nigeria
 Research release candidate 1.0 · 19 December 2026
 
