@@ -1,2 +1,14 @@
-# gsd-groundwater-transferability
-Computational workflow for spatial validation, geographical transferability, conformal uncertainty and seasonal groundwater contaminant mapping in the Middle Benue Trough, Nigeria.
+# Environmental predictor extraction | Middle Benue Trough, Nigeria
+Study year 2024 · five LGAs · 100 sites · 600 visits · 24 environmental variables plus season
+
+## Setup
+1. In the Earth Engine Code Editor create separate scripts. Paste one JavaScript file at a time. Replace YOUR_PROJECT in ROOT with an authorised Cloud project identifier. Keep the trailing slash. A different asset folder can be used.
+2. Supply LGA (the study boundary and five LGA polygons) and GSD_Training_Reference_600 (an approved feature table). For a separate polygon source, set BOUNDARY_ASSET and LGA_NAME_FIELD in 02. ROOT+'LGA' still defines the historical extent. Names are Awe, Doma, Keana, Lafia and Obi. Use the study boundaries to reproduce the grid. No private assets are distributed.
+3. Reference table fields are ID (stable text), RecordKey (ID_YYYY-MM-DD), LGA, Longitude and Latitude (numeric WGS84 degrees), SampleDateISO (text YYYY-MM-DD), Season (Dry or Rainy) and Season_Code (0 or 1). Include 20 records per LGA and campaign. No laboratory outcomes are needed. Do not publish the reference table or site exports without permission.
+4. Run 01 for a candidate site reconstruction. Start seven Drive tasks, one static and six dynamic. Download to an empty folder. From the Python package run `python prepare_exports.py sites PATH_TO_FOLDER`. The output is a diagnostic. Original training values remain the fitting reference. The site script is a release adaptation of V4.2 and has not been executed on Earth Engine.
+5. Run 02 for geographical extraction. Inspect the boundary and WorldCover checks before starting all 12 Drive tasks (five static, six dynamic, one manifest). Download the CSVs together with unchanged filenames. Run `python prepare_exports.py grid PATH_TO_FOLDER` from 02_Python with 03_Validation alongside. The archived common mask is required. Newly generated ZIP bytes can differ from the locked historical inputs even when the CSV data agree.
+
+## Conventions
+02 derives from GSD_V4_Geographical_Predictor_Construction_V4_2.js. The project identifier has been parameterised. Both scripts use the 30 recorded LGA dates. CHIRPS totals cover 3, 7, 15, 30 and 60 days and include a 30-day maximum daily value. Windows end before sampling. ERA5-Land aggregates include sampling day. HydroSHEDS terrain uses the recovered total-area wetness formula. Distance uses FreeFlowingRivers. WorldCover percentages use circular buffers and classes 10/20/30 for the candidate natural vegetation grouping. Source grids have different spatial resolutions. The output centres lie on a 1 km UTM 32N grid. Missing values are -9999.
+
+Retain the native source acknowledgements and check redistribution terms for any additional exports. The historical site reconstruction is approximate for some variables. JavaScript syntax was checked locally. Only the archived geographical exports were used in the numerical comparison.
